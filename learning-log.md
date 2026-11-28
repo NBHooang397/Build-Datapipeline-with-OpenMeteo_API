@@ -10,7 +10,14 @@
 
 ## Nhật ký tiến độ
 
-### 2026-11-28 — Khởi động dự án & Chặng 0
-- **Chủ đề:** Thiết kế kiến trúc tổng thể (ETL 3 tầng: Raw → Clean → Mart), chọn nguồn Open-Meteo, chuẩn bị cấu trúc thư mục, Git local và môi trường ảo (`venv`).
-- **Điểm cần chú ý:** Bắt đầu bằng Python chuẩn (`json`, `csv`, `sqlite3`, `pathlib`) + `requests` để nắm chắc cách đọc/ghi file trước khi mở rộng sang `pandas`.
-- **Bài kế tiếp:** Hoàn thành Chặng 0 (khởi tạo thư mục, `venv`, `git commit` đầu tiên) → sang Chặng 1: viết `src/extract.py` gọi Open-Meteo API và lưu file JSON thô.
+### 2026-11-28 — Hoàn thành Chặng 0 & Chặng 1 (Extract)
+- **Đã hoàn thành:**
+  - **Chặng 0:** Dựng khung thư mục chuẩn (`src/`, `data/raw/`, `data/clean/`, `data/quarantine/`, `sql/`, `tests/`), tạo `.venv`, cài `requests` và `pytest`, cấu hình `.gitignore` và tạo commit Git đầu tiên (`5bf9357`).
+  - **Chặng 1:** Nắm được sự khác nhau giữa Git (local) và GitHub (remote); hiểu chức năng của `json`, `logging`, `datetime`, `pathlib`, `requests`, Type Hints, `logging.basicConfig` và `if __name__ == "__main__":`; hoàn thiện `src/extract.py` lấy dữ liệu dự báo thời tiết Open-Meteo lưu về `data/raw/dt=2026-11-28/weather_raw.json`.
+- **Điểm cần ôn / lưu ý:**
+  - Chú ý đặt tên file thư viện đúng chuẩn `requirements.txt` (có chữ `s`).
+  - Luôn kích hoạt `source .venv/bin/activate` trước khi chạy script Python.
+- **Lộ trình buổi tiếp theo (Chặng 2 — Transform & Filter):**
+  1. Đọc file `weather_raw.json` và phân tích cấu trúc JSON lồng nhau của Open-Meteo (`hourly`).
+  2. Viết `src/transform.py` dùng Python thuần (`json`, `csv`, `zip()`) để làm phẳng (*flatten*) dữ liệu theo từng giờ.
+  3. Lọc các bản ghi thiếu giá trị/`null` hoặc bất thường sang `data/quarantine/`, thêm cột phân loại thời tiết và xuất dữ liệu sạch ra `data/clean/`.
