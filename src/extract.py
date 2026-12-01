@@ -5,13 +5,14 @@ logging.basicConfig(
 )
 API_URL = "https://api.open-meteo.com/v1/forecast"
 import requests
-def fetch_weather(latitude: float, longitude: float) -> dict:
+def fetch_weather(latitude: float, longitude: float, run_date: str) -> dict:
     param = {
         "latitude": latitude,
         "longitude": longitude,
         "hourly": "temperature_2m,relative_humidity_2m,precipitation,wind_speed_10m",
         "timezone": "Asia/Ho_Chi_Minh",
-        "forecast_days": 1,
+        "start_date": run_date,
+        "end_date": run_date,
     }
     response= requests.get ( API_URL, params=param, timeout=10)
     response.raise_for_status()

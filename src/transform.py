@@ -9,11 +9,12 @@ def load_raw_json ( raw_path: Path) -> dict:
     return result
 
 def classify_alert(temp: float, precip: float) ->str:
-    if precip >= 10.0:
-        return "heavy_rain"
-    if temp >= 35.0:
-        return "hot"
-    return "normal"
+    alerts = []
+    if temp >=35.0:
+        alerts.append("hot")
+    if precip >=10.0:
+        alerts.append("heavy_rain")
+    return ", ".join(alerts) if alerts else "normal"
         
 
 def transform_and_filter( raw_data: dict ) -> tuple[list[dict], list[dict]]:
